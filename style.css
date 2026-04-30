@@ -392,7 +392,6 @@ button:hover {
 /* ---- LEAFLET OVERRIDES ---- */
 .leaflet-container {
   background: #0a0618 !important;
-  filter: brightness(1.5) saturate(0.8) hue-rotate(200deg);
 }
 .leaflet-control-zoom a {
   background: var(--panel) !important;

@@ -59,15 +59,14 @@ function initISS() {
   issMap = L.map('iss-map', {
     zoomControl: true,
     attributionControl: false,
-    maxBounds: [[-90, -180], [90, 180]],
-    maxBoundsViscosity: 1.0,
-    minZoom: 2
+    minZoom: 2,
+    maxZoom: 12,
+    worldCopyJump: true
   }).setView([20, 0], 2);
 
   L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png', {
     maxZoom: 12,
-    subdomains: 'abcd',
-    noWrap: true
+    subdomains: 'abcd'
   }).addTo(issMap);
 
   const issIcon = L.divIcon({
