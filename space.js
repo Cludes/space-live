@@ -298,22 +298,22 @@ function drawScaleBar() {
 
   // V2
   const x2 = margin + (v2dist / maxAU) * barW;
-  ctx.fillStyle = '#2dd4bf';
-  ctx.shadowColor = '#2dd4bf'; ctx.shadowBlur = 10;
+  ctx.fillStyle = '#9d7ff5';
+  ctx.shadowColor = '#9d7ff5'; ctx.shadowBlur = 10;
   ctx.beginPath(); ctx.arc(x2, barY, 5, 0, Math.PI*2); ctx.fill();
   ctx.shadowBlur = 0;
-  ctx.fillStyle = '#2dd4bf';
+  ctx.fillStyle = '#9d7ff5';
   ctx.font = '9px Space Mono, monospace';
   ctx.textAlign = 'center';
   ctx.fillText('V2', x2, barY - 14);
 
   // V1
   const x1 = margin + (v1dist / maxAU) * barW;
-  ctx.fillStyle = '#a78bfa';
-  ctx.shadowColor = '#a78bfa'; ctx.shadowBlur = 12;
+  ctx.fillStyle = '#00c8ff';
+  ctx.shadowColor = '#00c8ff'; ctx.shadowBlur = 12;
   ctx.beginPath(); ctx.arc(x1, barY, 5, 0, Math.PI*2); ctx.fill();
   ctx.shadowBlur = 0;
-  ctx.fillStyle = '#a78bfa';
+  ctx.fillStyle = '#00c8ff';
   ctx.fillText('V1', x1, barY - 14);
 
   // Distance label
@@ -569,11 +569,11 @@ function renderSky() {
     const sz = Math.max(0.8, (3.5 - mag) * 1.1);
     ctx.beginPath(); ctx.arc(x, y, sz, 0, Math.PI*2);
     ctx.fillStyle = mag < 0 ? '#aaddff' : '#ffffff';
-    if (mag < 0) { ctx.shadowColor = '#88ccff'; ctx.shadowBlur = 6; }
+    if (mag < 0) { ctx.shadowColor = '#00c8ff'; ctx.shadowBlur = 8; }
     ctx.fill();
     ctx.shadowBlur = 0;
     if (mag < 1.3) {
-      ctx.fillStyle = 'rgba(180,210,255,0.8)';
+      ctx.fillStyle = 'rgba(160, 220, 255, 0.75)';
       ctx.font = '9px Space Mono, monospace';
       ctx.textAlign = 'left';
       ctx.fillText(name, x + sz + 3, y + 3);
@@ -587,7 +587,7 @@ function renderSky() {
     if (alt > 5) {
       visible.push({ ...con, alt, az });
       const { x, y } = project(alt, az);
-      ctx.fillStyle = 'rgba(0,140,255,0.45)';
+      ctx.fillStyle = 'rgba(0, 180, 255, 0.4)';
       ctx.font = '8px Space Mono, monospace';
       ctx.textAlign = 'center';
       ctx.fillText(con.name, x, y);
