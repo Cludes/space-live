@@ -1,17 +1,17 @@
 @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
 
 :root {
-  --bg:       #06030f;
-  --panel:    rgba(14, 8, 28, 0.88);
-  --border:   rgba(140, 80, 220, 0.28);
-  --accent:   #a78bfa;
-  --teal:     #2dd4bf;
+  --bg:       #0a0618;
+  --panel:    rgba(20, 12, 38, 0.92);
+  --border:   rgba(160, 100, 240, 0.32);
+  --accent:   #b89ffb;
+  --teal:     #34d9c3;
   --gold:     #fbbf24;
   --red:      #f87171;
-  --dim:      #5a4a7a;
-  --text:     #e2d9f3;
-  --glow-v:   0 0 14px rgba(167, 139, 250, 0.6);
-  --glow-t:   0 0 14px rgba(45, 212, 191, 0.5);
+  --dim:      #7060a0;
+  --text:     #ede8ff;
+  --glow-v:   0 0 14px rgba(184, 159, 251, 0.6);
+  --glow-t:   0 0 14px rgba(52, 217, 195, 0.5);
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -32,10 +32,10 @@ body::before {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 60% 40% at 15% 20%, rgba(100, 30, 180, 0.18) 0%, transparent 70%),
-    radial-gradient(ellipse 50% 35% at 85% 75%, rgba(20, 120, 160, 0.14) 0%, transparent 70%),
-    radial-gradient(ellipse 40% 30% at 70% 15%, rgba(180, 40, 100, 0.08) 0%, transparent 65%),
-    radial-gradient(ellipse 35% 25% at 30% 80%, rgba(60, 20, 140, 0.12) 0%, transparent 60%);
+    radial-gradient(ellipse 65% 45% at 10% 25%, rgba(120, 40, 220, 0.28) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 40% at 88% 70%, rgba(20, 140, 180, 0.22) 0%, transparent 65%),
+    radial-gradient(ellipse 45% 35% at 65% 10%, rgba(200, 50, 120, 0.14) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 35% 85%, rgba(80, 30, 180, 0.18) 0%, transparent 55%);
 }
 
 /* ---- STARFIELD ---- */
@@ -114,12 +114,16 @@ nav button.active {
 /* ---- TABS ---- */
 .tab { display: none; position: relative; z-index: 1; }
 .tab.active { display: block; }
-#tab-iss.active { display: flex; flex-direction: column; }
+#tab-iss.active {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 130px);
+}
 
 /* ---- ISS TAB ---- */
 #iss-map {
-  height: 420px;
-  flex-shrink: 0;
+  flex: 1;
+  min-height: 0;
   border-bottom: 1px solid var(--border);
 }
 
@@ -386,7 +390,10 @@ button:hover {
 }
 
 /* ---- LEAFLET OVERRIDES ---- */
-.leaflet-container { background: #06030f !important; }
+.leaflet-container {
+  background: #0a0618 !important;
+  filter: brightness(1.5) saturate(0.8) hue-rotate(200deg);
+}
 .leaflet-control-zoom a {
   background: var(--panel) !important;
   color: var(--accent) !important;

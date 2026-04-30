@@ -56,11 +56,18 @@ let passUserLat = null, passUserLon = null;
 let issFirstLoad = true;
 
 function initISS() {
-  issMap = L.map('iss-map', { zoomControl: true, attributionControl: false }).setView([20, 0], 2);
+  issMap = L.map('iss-map', {
+    zoomControl: true,
+    attributionControl: false,
+    maxBounds: [[-90, -180], [90, 180]],
+    maxBoundsViscosity: 1.0,
+    minZoom: 2
+  }).setView([20, 0], 2);
 
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png', {
     maxZoom: 12,
-    subdomains: 'abcd'
+    subdomains: 'abcd',
+    noWrap: true
   }).addTo(issMap);
 
   const issIcon = L.divIcon({
