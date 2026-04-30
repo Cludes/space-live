@@ -29,18 +29,20 @@ tickClock();
 // ============================================================
 function buildStarfield() {
   const el = document.getElementById('starfield');
-  for (let i = 0; i < 220; i++) {
+  const colors = ['#ffffff','#ffffff','#ffffff','#ccd8ff','#ffeedd','#aaddff','#ffddcc','#ddccff'];
+  for (let i = 0; i < 300; i++) {
     const s = document.createElement('div');
-    const sz = Math.random() * 1.8 + 0.4;
+    const sz = Math.random() < 0.05 ? Math.random() * 2 + 2 : Math.random() * 1.4 + 0.3;
+    const color = colors[Math.floor(Math.random() * colors.length)];
     s.style.cssText = `
       position:absolute;
       width:${sz}px; height:${sz}px;
-      background:#fff;
+      background:${color};
       border-radius:50%;
       left:${Math.random()*100}%;
       top:${Math.random()*100}%;
-      opacity:${Math.random()*0.6+0.1};
-      animation: twinkle ${(Math.random()*4+2).toFixed(1)}s ${(Math.random()*4).toFixed(1)}s infinite alternate ease-in-out;
+      opacity:${Math.random()*0.7+0.1};
+      animation: twinkle ${(Math.random()*5+2).toFixed(1)}s ${(Math.random()*6).toFixed(1)}s infinite alternate ease-in-out;
     `;
     el.appendChild(s);
   }
@@ -261,56 +263,55 @@ function drawScaleBar() {
   const barY   = H / 2;
 
   // Track line
-  ctx.strokeStyle = 'rgba(0,120,255,0.2)';
+  ctx.strokeStyle = 'rgba(140,80,220,0.2)';
   ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(margin, barY); ctx.lineTo(W - margin, barY); ctx.stroke();
 
   // Sun
-  ctx.fillStyle = '#ffa020';
-  ctx.shadowColor = '#ff8000';
-  ctx.shadowBlur = 12;
+  ctx.fillStyle = '#fbbf24';
+  ctx.shadowColor = '#f59e0b';
+  ctx.shadowBlur = 14;
   ctx.beginPath(); ctx.arc(margin, barY, 7, 0, Math.PI*2); ctx.fill();
   ctx.shadowBlur = 0;
 
-  ctx.fillStyle = '#ffa020';
+  ctx.fillStyle = '#fbbf24';
   ctx.font = '9px Space Mono, monospace';
   ctx.textAlign = 'center';
   ctx.fillText('SUN', margin, barY + 20);
 
   // AU tick marks
-  ctx.fillStyle = 'rgba(0,120,255,0.4)';
   ctx.font = '8px Space Mono, monospace';
   for (let au = 50; au < maxAU; au += 50) {
     const x = margin + (au / maxAU) * barW;
-    ctx.strokeStyle = 'rgba(0,120,255,0.2)';
+    ctx.strokeStyle = 'rgba(140,80,220,0.15)';
     ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(x, barY-6); ctx.lineTo(x, barY+6); ctx.stroke();
-    ctx.fillStyle = 'rgba(0,120,255,0.5)';
+    ctx.fillStyle = 'rgba(140,80,220,0.45)';
     ctx.fillText(au + ' AU', x, barY + 18);
   }
 
   // V2
   const x2 = margin + (v2dist / maxAU) * barW;
-  ctx.fillStyle = '#7f5fff';
-  ctx.shadowColor = '#7f5fff'; ctx.shadowBlur = 8;
+  ctx.fillStyle = '#2dd4bf';
+  ctx.shadowColor = '#2dd4bf'; ctx.shadowBlur = 10;
   ctx.beginPath(); ctx.arc(x2, barY, 5, 0, Math.PI*2); ctx.fill();
   ctx.shadowBlur = 0;
-  ctx.fillStyle = '#7f5fff';
+  ctx.fillStyle = '#2dd4bf';
   ctx.font = '9px Space Mono, monospace';
   ctx.textAlign = 'center';
   ctx.fillText('V2', x2, barY - 14);
 
   // V1
   const x1 = margin + (v1dist / maxAU) * barW;
-  ctx.fillStyle = '#00aaff';
-  ctx.shadowColor = '#00aaff'; ctx.shadowBlur = 10;
+  ctx.fillStyle = '#a78bfa';
+  ctx.shadowColor = '#a78bfa'; ctx.shadowBlur = 12;
   ctx.beginPath(); ctx.arc(x1, barY, 5, 0, Math.PI*2); ctx.fill();
   ctx.shadowBlur = 0;
-  ctx.fillStyle = '#00aaff';
+  ctx.fillStyle = '#a78bfa';
   ctx.fillText('V1', x1, barY - 14);
 
   // Distance label
-  ctx.fillStyle = 'rgba(0,120,255,0.4)';
+  ctx.fillStyle = 'rgba(140,80,220,0.4)';
   ctx.textAlign = 'right';
   ctx.font = '8px Space Mono, monospace';
   ctx.fillText(maxAU + ' AU', W - margin, barY + 18);
@@ -447,29 +448,37 @@ const STARS = [
 let skyLat = null, skyLon = null;
 let skyRenderTimer = null;
 
-function getSkyLocation() {
-  navigator.geolocation.getCurrentPosition(pos => {
-    skyLat = pos.coords.latitude;
-    skyLon = pos.coords.longitude;
-    document.getElementById('sky-lat').value = skyLat.toFixed(2);
-    document.getElementById('sky-lon').value = skyLon.toFixed(2);
-    document.getElementById('sky-loc-label').textContent =
-      `${skyLat.toFixed(1)}°, ${skyLon.toFixed(1)}°`;
-    document.getElementById('sky-prompt-overlay').classList.add('hidden');
-    renderSky();
-    if (!skyRenderTimer) skyRenderTimer = setInterval(renderSky, 60000);
-  }, () => alert('Location denied. Enter coordinates manually.'));
-}
-
-function manualSkyUpdate() {
-  skyLat = parseFloat(document.getElementById('sky-lat').value);
-  skyLon = parseFloat(document.getElementById('sky-lon').value);
-  if (isNaN(skyLat) || isNaN(skyLon)) return;
-  document.getElementById('sky-loc-label').textContent =
-    `${skyLat.toFixed(1)}°, ${skyLon.toFixed(1)}°`;
+function setSkyLocation(lat, lon, label) {
+  skyLat = lat;
+  skyLon = lon;
+  document.getElementById('sky-loc-label').textContent = label;
   document.getElementById('sky-prompt-overlay').classList.add('hidden');
   renderSky();
   if (!skyRenderTimer) skyRenderTimer = setInterval(renderSky, 60000);
+}
+
+function getSkyLocation() {
+  navigator.geolocation.getCurrentPosition(pos => {
+    setSkyLocation(pos.coords.latitude, pos.coords.longitude,
+      `${pos.coords.latitude.toFixed(1)}°, ${pos.coords.longitude.toFixed(1)}°`);
+  }, () => alert('Location denied. Try searching by city name instead.'));
+}
+
+async function searchSkyLocation() {
+  const query = document.getElementById('sky-search').value.trim();
+  if (!query) return;
+  const label = document.getElementById('sky-loc-label');
+  label.textContent = 'Searching...';
+  try {
+    const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query)}&format=json&limit=1`;
+    const r = await fetch(url, { headers: { 'Accept-Language': 'en' } });
+    const d = await r.json();
+    if (!d.length) { label.textContent = 'Not found'; return; }
+    const place = d[0];
+    setSkyLocation(parseFloat(place.lat), parseFloat(place.lon), place.display_name.split(',').slice(0,2).join(',').trim());
+  } catch (e) {
+    label.textContent = 'Search failed';
+  }
 }
 
 function gst(date) {

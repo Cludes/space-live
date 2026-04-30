@@ -87,10 +87,9 @@
   <section id="tab-sky" class="tab">
     <div id="sky-controls">
       <button onclick="getSkyLocation()">Use My Location</button>
-      <span class="or">or enter coordinates:</span>
-      <input id="sky-lat" type="number" placeholder="Latitude" step="0.1">
-      <input id="sky-lon" type="number" placeholder="Longitude" step="0.1">
-      <button onclick="manualSkyUpdate()">View Sky</button>
+      <span class="or">or search:</span>
+      <input id="sky-search" type="text" placeholder="City, country..." style="width:200px" onkeydown="if(event.key==='Enter')searchSkyLocation()">
+      <button onclick="searchSkyLocation()">Search</button>
       <span id="sky-loc-label"></span>
     </div>
     <div id="sky-body">
