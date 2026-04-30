@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Space Live</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="starfield"></div>
+
+  <header>
+    <h1>SPACE LIVE</h1>
+    <div id="utc-clock">--</div>
+  </header>
+
+  <nav>
+    <button id="btn-iss" class="active" onclick="showTab('iss')">ISS TRACKER</button>
+    <button id="btn-voyager" onclick="showTab('voyager')">VOYAGER</button>
+    <button id="btn-sky" onclick="showTab('sky')">TONIGHT'S SKY</button>
+  </nav>
+
+  <!-- ISS TAB -->
+  <section id="tab-iss" class="tab active">
+    <div id="iss-map"></div>
+    <div id="iss-panel">
+      <div class="panel-block">
+        <div class="stat-label">LATITUDE</div>
+        <div class="stat-value" id="iss-lat">--</div>
+      </div>
+      <div class="panel-block">
+        <div class="stat-label">LONGITUDE</div>
+        <div class="stat-value" id="iss-lon">--</div>
+      </div>
+      <div class="panel-block">
+        <div class="stat-label">ALTITUDE</div>
+        <div class="stat-value"><span id="iss-alt">--</span> <span class="unit">km</span></div>
+      </div>
+      <div class="panel-block">
+        <div class="stat-label">VELOCITY</div>
+        <div class="stat-value"><span id="iss-vel">--</span> <span class="unit">km/h</span></div>
+      </div>
+      <div class="panel-block crew-block">
+        <div class="stat-label">CREW ABOARD</div>
+        <div id="iss-crew">Loading...</div>
+      </div>
+      <div class="panel-block pass-block">
+        <div class="stat-label">NEXT PASS OVER YOU</div>
+        <div id="iss-pass">
+          <button onclick="requestPassLocation()">Enable Location</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOYAGER TAB -->
+  <section id="tab-voyager" class="tab">
+    <div id="voyager-wrap">
+      <div class="probe-card" id="v1-card">
+        <div class="probe-name">VOYAGER 1</div>
+        <div class="probe-sub">Launched Sep 5, 1977 - Interstellar Space</div>
+        <div class="probe-km" id="v1-km">--</div>
+        <div class="probe-au" id="v1-au">-- AU from the Sun</div>
+        <div class="probe-light" id="v1-light">Signal travel time: --</div>
+        <div class="probe-comparisons" id="v1-comps"></div>
+      </div>
+      <div class="probe-divider">
+        <div class="sun-dot">&#9728;</div>
+        <div class="sun-label">SUN</div>
+      </div>
+      <div class="probe-card" id="v2-card">
+        <div class="probe-name">VOYAGER 2</div>
+        <div class="probe-sub">Launched Aug 20, 1977 - Interstellar Space</div>
+        <div class="probe-km" id="v2-km">--</div>
+        <div class="probe-au" id="v2-au">-- AU from the Sun</div>
+        <div class="probe-light" id="v2-light">Signal travel time: --</div>
+        <div class="probe-comparisons" id="v2-comps"></div>
+      </div>
+    </div>
+    <div id="voyager-scale-bar">
+      <canvas id="scale-canvas" width="900" height="80"></canvas>
+    </div>
+  </section>
+
+  <!-- SKY TAB -->
+  <section id="tab-sky" class="tab">
+    <div id="sky-controls">
+      <button onclick="getSkyLocation()">Use My Location</button>
+      <span class="or">or enter coordinates:</span>
+      <input id="sky-lat" type="number" placeholder="Latitude" step="0.1">
+      <input id="sky-lon" type="number" placeholder="Longitude" step="0.1">
+      <button onclick="manualSkyUpdate()">View Sky</button>
+      <span id="sky-loc-label"></span>
+    </div>
+    <div id="sky-body">
+      <div id="sky-prompt-overlay">
+        <div class="sky-prompt-inner">
+          <div class="sky-prompt-title">TONIGHT'S SKY</div>
+          <p>Enter your location to see which constellations are visible right now.</p>
+          <button onclick="getSkyLocation()">Use My Location</button>
+        </div>
+      </div>
+      <div id="sky-canvas-wrap">
+        <canvas id="sky-canvas" width="520" height="520"></canvas>
+      </div>
+      <div id="sky-list">
+        <div class="stat-label" style="margin-bottom:1rem">VISIBLE CONSTELLATIONS</div>
+        <div id="sky-constellations"></div>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/satellite.js/dist/satellite.min.js"></script>
+  <script src="space.js"></script>
+</body>
+</html>
